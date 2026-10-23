@@ -1,0 +1,9 @@
+direction,metric,target_participants,undefined_participant_metrics,equal_participant_mean,bootstrap_replicates,bootstrap_seed,ci_2.5,ci_97.5
+WESAD_to_Non-EEG,sensitivity,20,0,1,10000,2027,1,1
+WESAD_to_Non-EEG,specificity,20,0,0.1,10000,2027,0,0.225
+WESAD_to_Non-EEG,balanced_accuracy,20,0,0.55,10000,2027,0.5,0.6125
+WESAD_to_Non-EEG,auroc,20,0,0.845,10000,2027,0.73,0.935
+Non-EEG_to_WESAD,sensitivity,15,0,0.993939393939,10000,2027,0.981818181818,1
+Non-EEG_to_WESAD,specificity,15,0,0.0625,10000,2027,0,0.15
+Non-EEG_to_WESAD,balanced_accuracy,15,0,0.52821969697,10000,2027,0.5,0.569914772727
+Non-EEG_to_WESAD,auroc,15,0,0.66678030303,10000,2027,0.498784090909,0.823591540404

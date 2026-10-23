@@ -1,0 +1,8 @@
+.git
+.venv*
+local_inputs
+local_config.json
+runs
+__pycache__
+*.pyc
+.DS_Store

@@ -1,0 +1,5 @@
+dataset,block_id,participants,participant_median_probability_mean,participant_median_probability_ci_2.5,participant_median_probability_ci_97.5,participant_mean_probability_mean,participant_mean_probability_ci_2.5,participant_mean_probability_ci_97.5,participant_fixed_threshold_stress_fraction_mean,participant_fixed_threshold_stress_fraction_ci_2.5,participant_fixed_threshold_stress_fraction_ci_97.5,bootstrap_replicates,bootstrap_seed
+Non-EEG,Relax_1,20,0.134198119322,0.0541196269201,0.23297930843,0.134198119322,0.0541196269201,0.23297930843,0.1,0.025,0.2,10000,2027
+Non-EEG,Relax_2,20,0.649916026705,0.515510213448,0.782486049687,0.669186133741,0.539378387866,0.79489777235,0.685,0.515,0.845,10000,2027
+Non-EEG,Relax_3,20,0.785718485367,0.663878490553,0.89804160248,0.782463763467,0.660939445364,0.892646136504,0.805,0.645,0.94,10000,2027
+Non-EEG,Relax_4,20,0.785728011792,0.66380610957,0.894676264205,0.789561510298,0.673774048064,0.892669411333,0.8425,0.6975,0.9625,10000,2027

@@ -1,0 +1,17 @@
+# Analysis/display environment; validated on Python 3.13.9; Python 3.12/3.13 supported.
+numpy==2.3.5
+scipy==1.16.3
+scikit-learn==1.7.2
+matplotlib==3.10.6
+PyYAML==6.0.3
+joblib==1.5.2
+threadpoolctl==3.5.0
+pillow==12.0.0
+contourpy==1.3.3
+cycler==0.11.0
+fonttools==4.60.1
+kiwisolver==1.4.9
+packaging==25.0
+pyparsing==3.2.5
+python-dateutil==2.9.0.post0
+six==1.17.0

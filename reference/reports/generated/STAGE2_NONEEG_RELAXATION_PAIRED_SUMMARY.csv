@@ -1,0 +1,4 @@
+dataset,reference_block,comparison_block,participants,median_difference_equal_participant_mean,median_difference_ci_2.5,median_difference_ci_97.5,mean_difference_equal_participant_mean,mean_difference_ci_2.5,mean_difference_ci_97.5,bootstrap_replicates,bootstrap_seed
+Non-EEG,Relax_1,Relax_2,20,0.515717907383,0.38773811722,0.643407570658,0.534988014419,0.410696485789,0.657461420813,10000,2027
+Non-EEG,Relax_1,Relax_3,20,0.651520366045,0.534616843428,0.764548770716,0.648265644146,0.532289679088,0.759689430344,10000,2027
+Non-EEG,Relax_1,Relax_4,20,0.651529892471,0.533945589292,0.764434989067,0.655363390976,0.540041511422,0.76650221021,10000,2027

@@ -1,0 +1,5 @@
+{
+  "wesad": "/path/to/WESAD",
+  "noneeg": "/path/to/noneeg/1.0.0",
+  "simulation_python": "/path/to/study2a-reproducible/.venv-simulation/bin/python"
+}

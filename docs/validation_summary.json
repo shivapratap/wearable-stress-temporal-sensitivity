@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "validation_date_local": "2026-10-23",
+  "raw_input_mode": "raw",
+  "full_run_seconds": 492.03,
+  "analysis_python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:11:29) [Clang 20.1.8 ]",
+  "simulation_python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+  "analysis_packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.7.2",
+    "matplotlib": "3.10.6",
+    "PyYAML": "6.0.3",
+    "joblib": "1.5.2",
+    "threadpoolctl": "3.5.0"
+  },
+  "simulation_packages": {
+    "numpy": "1.26.4",
+    "scipy": "1.11.4",
+    "scikit_learn": "1.4.2"
+  },
+  "feature_table_byte_identical_to_original": true,
+  "window_manifest_byte_identical_to_original": true,
+  "primary_windows": 539,
+  "participants": 35,
+  "shuffled_time_repetitions": 500,
+  "all_shuffle_checks_pass": true,
+  "production_simulation_fits": 44100,
+  "aggregate_reference_files": 16,
+  "aggregate_compared_cells": 36318,
+  "aggregate_max_numeric_difference": 0,
+  "private_detailed_comparison_files": 8,
+  "private_compared_cells": 60210,
+  "private_max_numeric_difference": 0.0,
+  "relocated_final_smoke_status": "PASS",
+  "relocated_smoke_reference_files": 10,
+  "smoke_simulation_fits": 630,
+  "automated_checks_passed": 7,
+  "publication_markdown_primary_rows": 4,
+  "limitations": [
+    "Dependency installation into a clean environment was not performed.",
+    "Docker image was not built or run.",
+    "Historical execution and prospective-freeze gaps remain as documented."
+  ]
+}

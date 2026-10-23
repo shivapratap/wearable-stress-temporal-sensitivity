@@ -1,0 +1,83 @@
+--- study2a_protocol_time_audit/reports/publication_20261022/minimal_simulation_20261022/run_minimal_simulation.py
++++ workflow/study2a_protocol_time_audit/reports/publication_20261022/minimal_simulation_20261022/run_minimal_simulation.py
+@@ -369,36 +369,25 @@
+ 
+ def source_files():
+     root = PROJECT / "study2a_protocol_time_audit"
+-    pub = root / "reports/publication_20261022"
+     return {
+         "feature_schedule": FEATURE_PATH, "time_schedule": TIME_PATH,
+-        "stage2_code": root / "src/stage2_loso.py", "stage4_code": root / "src/stage4_nuisance_loso.py",
++        "stage2_code": root / "src/stage2_loso.py",
++        "stage4_code": root / "src/stage4_nuisance_loso.py",
+         "stage5_code": root / "src/stage5_shuffled_time.py",
+-        "step1_decision": pub / "verified_20261022/STEP1_AUDIT_DECISION.md",
+-        "evidence_manifest": pub / "verified_20261022/publication_evidence_manifest.csv",
+-        "previous_spec": pub / "simulation_spec_20261022/SIMULATION_SPEC.md",
+-        "previous_config": pub / "simulation_spec_20261022/simulation_config.yaml",
+-        "previous_checklist": pub / "simulation_spec_20261022/SPEC_REVIEW_CHECKLIST.md",
+-        "amendment": HERE / "AMENDMENT.md", "minimal_spec": HERE / "MINIMAL_SIMULATION_SPEC.md",
+-        "minimal_config": CONFIG_PATH, "runner": HERE / "run_minimal_simulation.py",
+-        "plot_script": HERE / "plot_summary.R",
++        "amendment": HERE / "AMENDMENT.md",
++        "minimal_spec": HERE / "MINIMAL_SIMULATION_SPEC.md",
++        "minimal_config": CONFIG_PATH, "runner": Path(__file__),
+     }
+ 
+ 
+ def verify_preoutcome_hashes():
+-    manifest = HERE / "PREOUTCOME_FREEZE_HASHES.sha256"
+-    count = 0
+-    for line in manifest.read_text().splitlines():
+-        if not line.strip():
+-            continue
+-        expected, relative = line.split(None, 1)
+-        path = (HERE / relative.strip()).resolve()
+-        if not path.is_file() or sha256(path) != expected:
+-            raise ValueError(f"Pre-outcome frozen hash mismatch: {path}")
+-        count += 1
+-    if count != 13:
+-        raise ValueError(f"Expected 13 frozen hash entries, got {count}")
+-    return count
++    # Portability change: the top-level runner verifies packaged source hashes.
++    # Inputs are freshly generated and their actual hashes are recorded per run.
++    # Historical pre-outcome timing cannot be established by a reproduction.
++    for path in source_files().values():
++        if not path.is_file():
++            raise FileNotFoundError(path)
++    return 0
+ 
+ 
+ def check_design():
+@@ -500,7 +489,7 @@
+                     "training_only_adjustment_imputation_scaling_classifier": "PASS",
+                     "participant_and_class_weights": "PASS", "time_shuffle_multisets": "PASS",
+                     "seed_reproducibility": "PASS", "finite_probabilities_metrics": "PASS",
+-                    "participant_equal_BA_AUROC": "PASS", "preoutcome_source_hashes": "PASS"},
++                    "participant_equal_BA_AUROC": "PASS", "packaged_sources": "checked_by_repository_runner"},
+                 "preoutcome_hash_entries_verified": preoutcome_hashes_verified,
+                 "duration_seconds": time.time() - t0}
+             (outdir / "validation_results.json").write_text(json.dumps(validation, indent=2) + "\n")
+@@ -508,8 +497,7 @@
+                 f"Classifier fits: {fit_count} (420 main smoke fits plus 210 zero-control smoke fits). Production counts verified: {design_checks['main']} main and {design_checks['zero_signal']} control fits.\n\n"
+                 "All checks passed: schedule IDs/labels/times/counts; counterbalanced participant counts, both orders, and pooled range overlap; five-bin diagnostics; loading dimensions/norms/orthogonality; amplitude/SNR; exact absent signal terms; finite features, probabilities and metrics; disjoint LOSO; training-only nuisance regression, imputation and scaling; participant/class weighting; shuffled-time multiset preservation; seed replay; and participant-equal BA/AUROC aggregation. The zero-signal repetitions were not required to equal chance individually.\n")
+             (outdir / "validation_results.md").write_text(report)
+-        else:
+-            subprocess.run(["Rscript", str(HERE / "plot_summary.R"), str(outdir)], check=True)
++        # Production plots are assembled by the Python publication display stage.
+         manifest = {
+             "mode": mode, "start_utc": start, "end_utc": datetime.now(timezone.utc).isoformat(),
+             "duration_seconds": time.time() - t0, "master_seed": MASTER_SEED,
+@@ -517,10 +505,8 @@
+             "seed_tuples": seed_rows, "source_sha256": src_hashes,
+             "preoutcome_hash_entries_verified": preoutcome_hashes_verified,
+             "environment": {"python": sys.version, "numpy": np.__version__, "scipy": scipy.__version__,
+-                "scikit_learn": sklearn.__version__, "R": subprocess.run(["Rscript", "-e", "cat(R.version.string)"],
+-                    check=True, capture_output=True, text=True).stdout,
+-                "ggplot2": subprocess.run(["Rscript", "-e", "cat(as.character(packageVersion('ggplot2')))"],
+-                    check=True, capture_output=True, text=True).stdout},
++                "scikit_learn": sklearn.__version__},
++            "reproduction_note": "New execution; source integrity checked by repository runner. No claim of a new pre-outcome freeze. Python publication stage provides plots; R is not required.",
+             "fit_plan": {"main": expected[0], "zero_signal": expected[1], "actual": fit_count},
+             "design_checks": design_checks, "schedule_counts": {d: {"rows": len(g["original"]), "participants": len(g["people"])} for d, g in schedules.items()},
+             "synthetic_array_count": len(arrays), "synthetic_array_keys": sorted(arrays),

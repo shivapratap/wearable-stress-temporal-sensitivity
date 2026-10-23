@@ -1,0 +1,6 @@
+{
+  "primary_windows": 539,
+  "primary_id_sha256": "a1e19fc952d33e6464b7de86a08b3940acce288ddccb2d501c88b564d2eae404",
+  "historical_feature_table_sha256": "004678d83eaa41649b48cde54cc2ac34dc5f20457042a78af53d474201b887b9",
+  "note": "Hashes identify the frozen cohort without distributing participant/window rows; feature-file hash is descriptive because floating-point serialization may vary."
+}

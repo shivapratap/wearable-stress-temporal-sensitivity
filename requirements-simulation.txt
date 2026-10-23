@@ -1,0 +1,7 @@
+# Simulation used an earlier numerical stack. Create a separate Python 3.12 environment.
+numpy==1.26.4
+scipy==1.11.4
+scikit-learn==1.4.2
+PyYAML==6.0.3
+joblib==1.6.0
+threadpoolctl==3.7.0

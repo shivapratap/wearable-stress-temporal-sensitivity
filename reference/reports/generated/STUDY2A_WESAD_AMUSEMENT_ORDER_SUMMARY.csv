@@ -1,0 +1,4 @@
+stratum,participants,stress_windows,amusement_windows,mean_delta_stress_minus_amusement,bootstrap_ci_2.5,bootstrap_ci_97.5,bootstrap_repetitions,bootstrap_seed,uncertainty_unit
+A,8,215,48,0.218213367807,0.102003599307,0.335391633086,10000,2027,participants
+B,7,185,42,-0.00942753419916,-0.134523019389,0.102341904623,10000,2027,participants
+pooled,15,400,90,0.111980946871,0.00937537018078,0.213874473136,10000,2027,participants

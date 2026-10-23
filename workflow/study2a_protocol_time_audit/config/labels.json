@@ -1,0 +1,14 @@
+{
+  "WESAD": {
+    "1": "baseline",
+    "2": "stress",
+    "3": "amusement",
+    "4": "meditation"
+  },
+  "Non-EEG": {
+    "Relax": "relaxation",
+    "PhysicalStress": "physical_stress",
+    "CognitiveStress": "cognitive_stress",
+    "EmotionalStress": "emotional_stress"
+  }
+}

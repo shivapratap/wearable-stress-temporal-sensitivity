@@ -1,0 +1,106 @@
+date: 2026-10-22
+status: frozen_before_synthetic_outcomes
+master_seed: 20261022
+schedule_sources:
+  feature_manifest: study2a_protocol_time_audit/manifests/generated/STAGE1_COMMON_FEATURE_TABLE.csv
+  time_manifest: study2a_protocol_time_audit/reports/generated/STAGE3_TIME_VARIABLES.csv
+  selection:
+    scoring_included: "1"
+    all_three_valid: "1"
+    WESAD:
+      participants: 15
+      windows: 400
+      rest: baseline
+      stress: stress
+    Non-EEG:
+      participants: 20
+      windows: 139
+      rest: relaxation
+      stress: cognitive_stress
+  time: normalized_session_midpoint
+  folds: leave_one_participant_out_separately_by_dataset
+  preserve_exact: [window_ids, participants, original_labels, start_end_timestamps, normalized_midpoints, participant_class_counts, folds]
+  counterbalanced:
+    rule: alternating_stress_first_rest_first_by_lexically_sorted_participant
+    rank_sort: [start_sec, window_id]
+    preserve: [row_ids, timestamps, participant_specific_class_counts, folds]
+    changed: synthetic_labels_only
+    reporting_bins: [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
+    final_bin_right_inclusive: true
+signals:
+  feature_count: 25
+  feature_units: dimensionless_standardized_synthetic_coordinates
+  noise: independent_standard_normal_per_window_per_coordinate
+  coordinate_noise_variance: 1.0
+  A: normalize_sin_j_sqrt2_j1_to25_to_l2_norm_sqrt25
+  B: orthogonalize_cos_j_sqrt3_j1_to25_against_A_then_l2_norm_sqrt25
+  expected_A_norm_squared: 25
+  expected_B_norm_squared: 25
+  expected_A_dot_B: 0
+  participant_intercept: independent_normal_mean0_sd0.5_per_coordinate
+  positive_condition_gain: exp(normal_mean_minus0.5_times0.2_squared_sd0.2)
+  gain_mean: 1.0
+  gain_applies_to: condition_term_only
+  label_encoding: rest_minus1_stress_plus1
+  SNR_definition: expected_total_signal_squared_norm_over_total_noise_squared_norm
+  SNR_average_coordinate_wise: 0.04
+  projected_unit_loading_direction_SNR: 1.0
+  deterministic_time_g: center_normalized_midpoint_and_scale_RMS1_over_selected_rows
+  amplitude:
+    condition_only_lambda_C: sqrt(0.04/exp(0.04))
+    condition_only_lambda_T: 0
+    linear_time_only_lambda_C: 0
+    linear_time_only_lambda_T: sqrt(0.04)
+    zero_signal_lambda_C: 0
+    zero_signal_lambda_T: 0
+generators: [condition_only, linear_time_only]
+schedules: [original, partially_counterbalanced]
+noise_settings: [independent_gaussian]
+repetitions:
+  main_per_dataset_generator_schedule: 100
+  zero_signal_per_dataset_schedule: 10
+  main_indices: [1, 100]
+  zero_signal_indices: [1001, 1010]
+seed_derivation:
+  method: numpy_SeedSequence_then_default_rng
+  tuple: [master_seed, dataset_code, repetition_index, component_code]
+  dataset_codes: {WESAD: 1, Non-EEG: 2}
+  component_codes: {participant_intercepts: 1, participant_gains: 2, feature_noise: 3, within_participant_time_permutation: 4}
+  pair_across: [generators, schedules]
+  permutation_count: one_per_participant_per_dataset_repetition
+analysis:
+  arms: [original, actual_time_adjusted, shuffled_time_adjusted]
+  nuisance: weighted_featurewise_OLS_intercept_plus_normalized_time
+  nuisance_fit: training_participants_only
+  nuisance_weight: 1_over_training_window_count_per_participant
+  preprocessing: [median_imputation_training_only, StandardScaler_training_only]
+  classifier: {class: LogisticRegression, C: 1.0, solver: lbfgs, max_iter: 2000, tol: 1.0e-8, fit_intercept: true}
+  classifier_weight: 1_over_training_rows_per_participant_class
+  threshold: 0.5
+  participant_metrics: [balanced_accuracy, AUROC]
+  aggregation: within_participant_then_equal_mean_across_participants
+  primary: adjusted_minus_original_equal_participant_BA
+  secondary: AUROC
+monte_carlo:
+  primary_repetitions: 100
+  zero_signal_repetitions: 10
+  report: [original_mean, adjusted_mean, mean_paired_change, Monte_Carlo_SD, Monte_Carlo_SE]
+  SE_definition: Monte_Carlo_SD_divided_by_sqrt_repetitions
+fit_plan:
+  folds_per_full_iteration_across_datasets: 35
+  classifier_fits_per_fold: 3
+  main: 42000
+  zero_signal: 2100
+  calculation_main: 2_generators_x2_schedules_x100_repetitions_x35_folds_x3_arms
+  calculation_zero: 2_schedules_x10_repetitions_x35_folds_x3_arms
+excluded: [mixed_generator, correlated_noise, circular_shift, extra_SNR_levels, new_classifiers, hyperparameter_search]
+outputs:
+  participant_metrics: participant_metrics.csv
+  repetition_metrics: repetition_metrics.csv
+  summary: summary.csv
+  schedule_checks: schedule_diagnostics.csv
+  validation: validation_results.md
+  figure: minimal_temporal_sensitivity.png
+  seed_environment: run_manifest.json
+  hashes: hashes.sha256
+  synthetic_outputs_separate_from_real: true

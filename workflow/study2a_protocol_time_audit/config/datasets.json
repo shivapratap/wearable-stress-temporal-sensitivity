@@ -1,0 +1,18 @@
+{
+  "WESAD": {
+    "release_url": "https://ubi29.informatik.uni-siegen.de/usi/data_wesad.html",
+    "release_version": "ICMI 2018 public release; version not numbered on the source page",
+    "license": "Scientific, non-commercial use with attribution; confirm current terms before redistribution",
+    "expected_download_size": "2.5 GB zipped (source page)",
+    "expected_files": "15 subject folders (S2-S17 excluding S12), each with .pkl, E4_Data.zip, readme, respiban and questionnaire files; source README PDF",
+    "raw_relative_path": "Raw Data/WESAD"
+  },
+  "Non-EEG": {
+    "release_url": "https://physionet.org/content/noneeg/1.0.0/",
+    "release_version": "1.0.0 (19 July 2017)",
+    "license": "Open Data Commons Attribution License v1.0",
+    "expected_download_size": "Not displayed on the release page; local mirror is measured by the audit",
+    "expected_files": "20 subjects; AccTempEDA and SpO2HR WFDB records, AccTempEDA .atr annotations, subjectinfo.csv, RECORDS, ANNOTATORS, SHA256SUMS.txt",
+    "raw_relative_path": "Raw Data/physionet-noneeg"
+  }
+}

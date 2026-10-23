@@ -1,0 +1,20 @@
+# Local datasets, caches, runs, and machine-specific paths
+local_inputs/
+local_config.json
+runs/
+data/
+Raw Data/
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.pytest_cache/
+.matplotlib/
+*.pkl
+*.dat
+*.atr
+*.npz
+*.zip
+.env
+.env.*

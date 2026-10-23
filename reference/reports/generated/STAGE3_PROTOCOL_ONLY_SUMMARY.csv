@@ -1,0 +1,9 @@
+dataset,metric,participants,undefined_participant_metrics,time_only_equal_participant_mean,stage2_equal_participant_mean,descriptive_difference_time_only_minus_stage2,bootstrap_replicates,bootstrap_seed,time_only_ci_2.5,time_only_ci_97.5
+WESAD,sensitivity,15,0,1,0.864242424242,0.135757575758,10000,2027,1,1
+WESAD,specificity,15,0,1,0.858333333333,0.141666666667,10000,2027,1,1
+WESAD,balanced_accuracy,15,0,1,0.861287878788,0.138712121212,10000,2027,1,1
+WESAD,auroc,15,0,1,0.98178030303,0.0182196969697,10000,2027,1,1
+Non-EEG,sensitivity,20,0,1,0.92,0.08,10000,2027,1,1
+Non-EEG,specificity,20,0,1,0.9,0.1,10000,2027,1,1
+Non-EEG,balanced_accuracy,20,0,1,0.91,0.09,10000,2027,1,1
+Non-EEG,auroc,20,0,1,0.975,0.025,10000,2027,1,1
