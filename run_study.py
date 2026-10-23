@@ -211,7 +211,7 @@ def run(args):
     else:
         wesad, noneeg = raw_preflight(args.wesad or config.get('wesad'), args.noneeg or config.get('noneeg'))
     output.mkdir(parents=True)
-    shutil.copy2(ROOT/'reproduce.py', output/'reproduce_driver.py')
+    shutil.copy2(ROOT/'run_study.py', output/'run_study_driver.py')
     for lock in ('requirements.txt', 'requirements-simulation.txt'):
         shutil.copy2(ROOT/lock, output/lock)
     work = output / 'work'
@@ -225,7 +225,7 @@ def run(args):
                OPENBLAS_NUM_THREADS='1', MKL_NUM_THREADS='1', VECLIB_MAXIMUM_THREADS='1', NUMEXPR_NUM_THREADS='1',
                PYTHONHASHSEED='0')
     record = {'status': 'RUNNING', 'started_utc': utc(), 'profile': args.profile,
-              'driver_sha256': digest(output/'reproduce_driver.py'),
+              'driver_sha256': digest(output/'run_study_driver.py'),
               'input_mode': 'features' if bundle else 'raw', 'source_integrity': integrity,
               'environments': {'analysis': main_env, 'simulation': sim_env},
               'input_sha256': {}, 'steps': []}

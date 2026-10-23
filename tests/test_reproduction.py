@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from types import SimpleNamespace
 
-spec = importlib.util.spec_from_file_location("reproduce", Path(__file__).resolve().parents[1] / "reproduce.py")
+spec = importlib.util.spec_from_file_location("run_study", Path(__file__).resolve().parents[1] / "run_study.py")
 repo = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(repo)
 

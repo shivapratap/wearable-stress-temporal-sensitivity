@@ -6,4 +6,4 @@ RUN python -m venv /opt/analysis && /opt/analysis/bin/pip install --no-cache-dir
 RUN python -m venv /opt/simulation && /opt/simulation/bin/pip install --no-cache-dir -r requirements-simulation.txt
 ENV PATH=/opt/analysis/bin:$PATH PYTHONDONTWRITEBYTECODE=1 MPLBACKEND=Agg
 COPY . .
-ENTRYPOINT ["python", "reproduce.py", "run", "--simulation-python", "/opt/simulation/bin/python"]
+ENTRYPOINT ["python", "run_study.py", "run", "--simulation-python", "/opt/simulation/bin/python"]

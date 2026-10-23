@@ -25,7 +25,7 @@ reports/generated/STUDY2A_WESAD_ORDER_POSTURE_CROSSTAB.csv
 Create a cache by copying those files from a completed run's `work/study2a_protocol_time_audit/` tree, or use the private `local_inputs/` folder provided in the author's local checkout. Keep the cache in `local_inputs/` or another location outside version control.
 
 ```bash
-.venv/bin/python reproduce.py run \
+.venv/bin/python run_study.py run \
   --input-bundle local_inputs \
   --simulation-python .venv-simulation/bin/python \
   --profile core --output runs/cached-core

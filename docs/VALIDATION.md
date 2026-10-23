@@ -11,7 +11,7 @@
 
 The analysis used Python 3.13.9 with NumPy 2.3.5, SciPy 1.16.3, scikit-learn 1.7.2, and Matplotlib 3.10.6. Simulation used Python 3.12.14 with NumPy 1.26.4, SciPy 1.11.4, and scikit-learn 1.4.2. Requirements pin the installed numerical stacks.
 
-Machine-readable aggregate evidence is in `validation_summary.json`. Complete local logs and outputs are retained under the Git-ignored `runs/raw-reproduction-20261023/` and `runs/final-portability-smoke-20261023/` directories. A public clone creates new evidence by running `reproduce.py` with the original datasets.
+Machine-readable aggregate evidence is in `validation_summary.json`. Complete local logs and outputs are retained under the Git-ignored `runs/raw-reproduction-20261023/` and `runs/final-portability-smoke-20261023/` directories. A public clone creates new evidence by running `run_study.py` with the original datasets.
 
 The raw reproduction was started while final packaging checks were being completed; the numerical workflow files were unchanged during execution. The final runner adds a primary-ID fingerprint gate and driver/requirements snapshots; that gate also passed on the fresh raw feature table, and the final relocated smoke run exercised the final runner.
 

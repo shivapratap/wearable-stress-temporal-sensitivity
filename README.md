@@ -13,7 +13,7 @@ python3.13 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 python3.12 -m venv .venv-simulation
 .venv-simulation/bin/python -m pip install -r requirements-simulation.txt
-.venv/bin/python reproduce.py check
+.venv/bin/python run_study.py check
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
@@ -24,7 +24,7 @@ Obtain the original datasets as described in [docs/DATA.md](docs/DATA.md). Raw r
 Run from this repository directory, giving the two extracted dataset folders:
 
 ```bash
-.venv/bin/python reproduce.py run \
+.venv/bin/python run_study.py run \
   --wesad /path/to/WESAD \
   --noneeg /path/to/noneeg/1.0.0 \
   --simulation-python .venv-simulation/bin/python \
@@ -37,7 +37,7 @@ Run from this repository directory, giving the two extracted dataset folders:
 `core` runs raw processing, primary analyses, later-block diagnostics, HR-free sensitivity, and HR/temperature transfer, while omitting the large shuffle/simulation experiments and publication displays. `smoke` adds the 630-fit simulation smoke experiment to `core`; it is a partial pipeline check. Neither profile reproduces every publication result.
 
 ```bash
-.venv/bin/python reproduce.py run \
+.venv/bin/python run_study.py run \
   --wesad /path/to/WESAD --noneeg /path/to/noneeg/1.0.0 \
   --simulation-python .venv-simulation/bin/python \
   --profile smoke --output runs/smoke
@@ -57,7 +57,7 @@ The three publication figures and results tables are under `work/study2a_protoco
 
 | Location | Contents |
 |---|---|
-| `reproduce.py` | Portable orchestration, preflight checks, run recording, and numerical comparisons |
+| `run_study.py` | Portable orchestration, preflight checks, run recording, and numerical comparisons |
 | `workflow/` | Study-specific analytical code, configuration, and original method specifications |
 | `reference/` | Frozen aggregate numerical targets; no individual physiological data |
 | `provenance/` | Original/package source hashes and explicit adaptation diffs |
