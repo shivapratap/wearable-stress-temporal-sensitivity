@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Author and publication metadata must be completed by the study owner before citation."
 type: software
-title: "Study 2A: temporal sensitivity of wearable stress classifiers"
+title: "Temporal sensitivity of wearable stress classifiers"
 version: 0.1.0
 abstract: "Reproducible analyses of WESAD and PhysioNet Non-EEG with participant-held-out classification, temporal sensitivity, and synthetic calibration."

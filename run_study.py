@@ -146,6 +146,9 @@ def compare_run(output, full=False):
     missing = []
     for expected in sorted((ROOT / 'reference').rglob('*.csv')):
         relative = expected.relative_to(ROOT / 'reference')
+        # The separately run NormWear analysis owns this reference.
+        if relative == Path('normwear_paired_differences.csv'):
+            continue
         actual = study / relative
         if actual.exists():
             comparisons[str(relative)] = compare_csv(expected, actual)

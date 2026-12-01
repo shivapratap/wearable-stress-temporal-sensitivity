@@ -10,7 +10,7 @@ jobs:
           python-version: '3.13'
           cache: pip
       - run: python -m pip install -r requirements.txt
-      - run: python reproduce.py check
+      - run: python run_study.py check
       - run: python -m unittest discover -s tests -v
-      - run: python -m compileall -q reproduce.py workflow tests
+      - run: python -m compileall -q run_study.py workflow tests
 # Real-data reproduction requires locally obtained datasets and is not run in CI.

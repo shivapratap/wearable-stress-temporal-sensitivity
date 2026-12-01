@@ -31,6 +31,27 @@ class ReproductionTests(unittest.TestCase):
             b.write_text("dataset,BA\nWESAD,0.86\n")
             self.assertEqual(repo.compare_csv(a,b)["status"], "FAIL")
 
+    def test_main_full_comparison_excludes_separate_normwear_reference(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            reference = root / "reference"
+            reference.mkdir()
+            (reference / "main.csv").write_text("metric,value\nba,0.5\n")
+            (reference / "normwear_paired_differences.csv").write_text("metric,value\nba,0.7\n")
+            out = root / "run"
+            actual = out / "work" / repo.STUDY
+            actual.mkdir(parents=True)
+            (actual / "main.csv").write_text("metric,value\nba,0.5\n")
+            old_root = repo.ROOT
+            try:
+                repo.ROOT = root
+                report = repo.compare_run(out, full=True)
+            finally:
+                repo.ROOT = old_root
+            self.assertEqual(report["status"], "PASS")
+            self.assertEqual(report["compared_files"], 1)
+            self.assertEqual(report["unexecuted_reference_files"], [])
+
     def test_csv_comparison_rejects_row_identity_and_nonfinite_values(self):
         with tempfile.TemporaryDirectory() as tmp:
             a, b = Path(tmp)/"a.csv", Path(tmp)/"b.csv"

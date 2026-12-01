@@ -18,3 +18,8 @@ __pycache__/
 *.zip
 .env
 .env.*
+
+# Model weights are obtained separately from their publishers
+*.pth
+*.pt
+*.ckpt
