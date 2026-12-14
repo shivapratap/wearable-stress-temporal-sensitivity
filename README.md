@@ -106,3 +106,7 @@ A local full main-analysis run reproduced all 16 aggregate reference CSVs exactl
 Raw data, private caches, model checkpoints and generated runs must remain outside version control; the supplied `.gitignore` excludes the usual local locations. Review files before sharing, including generated outputs and any files added outside those locations.
 
 No code license has yet been selected. Public access alone does not grant permission to reuse the code. Dataset and NormWear terms apply separately; see [NOTICE.md](NOTICE.md). Citation and publication metadata still need to be completed by the project owner.
+
+### Schedule-association diagnostic
+
+The [association workflow](association/README.md) contains the schedule sweep, nine WESAD contrasts, robustness checks, conditional prediction-error bootstrap, aggregate reference outputs, and scripts for the two manuscript figures.
